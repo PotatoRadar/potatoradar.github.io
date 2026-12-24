@@ -3,7 +3,7 @@ import type { LocaleContent } from '../i18n';
 import {
   AFDIAN_URL,
   BMAC_URL,
-  FALLBACK_RELEASE,
+  LATEST_EXE_URL,
   LICENSE_EXCEPTION_URL,
   LICENSE_URL,
   ORG_URL,
@@ -35,12 +35,12 @@ const year = new Date().getFullYear();
       <div class="shrink-0">
         <a
           data-download-exe
-          href={FALLBACK_RELEASE.exeUrl}
+          href={LATEST_EXE_URL}
           class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
         >
           <span>{content.hero.primaryCta}</span>
           <span data-release-version class="tabular-nums text-xs opacity-90">
-            {FALLBACK_RELEASE.version}
+            {content.hero.latestBadge}
           </span>
         </a>
       </div>

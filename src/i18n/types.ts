@@ -42,10 +42,13 @@ export interface LocaleContent {
   hero: {
     platform: string;
     license: string;
+    latestBadge: string;
     title: string;
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
+    mirrorCta?: string;
+    mirrorNote?: string;
     sourceLink: string;
     note: string;
     serversLabel: string;

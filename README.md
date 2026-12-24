@@ -34,8 +34,8 @@ npm run build    # 构建静态站点至 dist/
   - `ja.ts`（日本語）
 - 应用截图位于 `public/images/screenshots/`，可直接替换同名文件。
 
-### 3. 更新兜底发行版本
-当仓库发布新版本时，页面会自动从 GitHub API 获取最新下载链接；如需同步更新首屏静态兜底值，请修改 [`src/data/release.ts`](src/data/release.ts) 中的 `FALLBACK_RELEASE`。
+### 3. 版本发现与下载线路
+首屏静态链接直接使用无版本号的永久入口（`/releases/latest/download/radar-app.exe`），不需要每次发版手动改版本号。运行时会与 `radar-app` 客户端一样并发请求 GitHub API 与支持 CORS 的镜像 `latest.json`（1.5s 择优窗口取最高版本，并使用 Ed25519 公钥验签）。如需调整镜像列表或公钥，请编辑 [`src/data/release.ts`](src/data/release.ts)。
 
 ## 部署到 GitHub Pages
 

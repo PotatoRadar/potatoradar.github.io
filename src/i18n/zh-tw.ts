@@ -22,6 +22,7 @@ export const zhTw: LocaleContent = {
   hero: {
     platform: 'Windows 10/11 64 位元',
     license: '免費 · 免安裝',
+    latestBadge: '最新版',
     title: '進圖三秒看穿全場，勝率與覆盤都在本機算。',
     subtitle:
       '海猴通鑑是專為《戰艦世界》打造的輕量開局雷達與對局分析工具。單檔免安裝，進隨機戰自動呈現雙方水表與分房優劣，局中即時追蹤勝率走勢與集火目標，打完自動讀取錄影產生覆盤。',

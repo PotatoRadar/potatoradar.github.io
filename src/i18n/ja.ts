@@ -22,6 +22,7 @@ export const ja: LocaleContent = {
   hero: {
     platform: 'Windows 10/11 64bit',
     license: '無料・導入不要',
+    latestBadge: '最新版',
     title: '開戦数秒で戦局を把握。勝率も振り返りも手元のPCで。',
     subtitle:
       'ポテトレーダー（海猴通鑑）は、『World of Warships』向けの軽量開戦レーダー＆リプレイ振り返りツールです。インストール不要の単一ファイルで、ロード時に両軍の戦績とマッチ運を表示し、戦闘中はリアルタイム勝率と狙うべき艦を追跡します。',
