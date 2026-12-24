@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-subtle: #f3efe8;
+  --text: #101c28;
+  --text-muted: #526071;
+  --border: #e5dfd5;
+  --border-strong: #d5cdc0;
+  --accent: #d9762b;
+  --accent-hover: #bf611c;
+  --accent-soft: rgba(217, 118, 43, 0.1);
+  --accent-ink: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b1219;
+  --surface: #111b26;
+  --surface-subtle: #162332;
+  --text: #eef2f6;
+  --text-muted: #8fa1b5;
+  --border: #1e2d3d;
+  --border-strong: #2c3f54;
+  --accent: #e5863c;
+  --accent-hover: #f0964f;
+  --accent-soft: rgba(229, 134, 60, 0.14);
+  --accent-ink: #0b1219;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family:
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      "PingFang SC",
+      "Hiragino Sans GB",
+      "Microsoft YaHei",
+      "Noto Sans CJK SC",
+      "Noto Sans CJK TC",
+      "Noto Sans JP",
+      system-ui,
+      sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.frame-shadow {
+  box-shadow:
+    0 1px 2px rgba(16, 28, 40, 0.04),
+    0 12px 32px -12px rgba(16, 28, 40, 0.14);
+}
+
+.dark .frame-shadow {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 20px 44px -16px rgba(0, 0, 0, 0.6);
+}

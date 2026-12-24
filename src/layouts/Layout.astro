@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import { LOCALES, LOCALE_META, type Locale, type LocaleContent } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  content: LocaleContent;
+}
+
+const { locale, content } = Astro.props;
+const currentMeta = LOCALE_META[locale];
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://potatoradar.github.io';
+const canonicalUrl = `${siteOrigin}${currentMeta.path}`;
+const ogImageUrl = `${siteOrigin}${content.hero.screenshot}`;
+---
+
+<!doctype html>
+<html lang={content.meta.htmlLang} data-locale={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{content.meta.title}</title>
+    <meta name="description" content={content.meta.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="theme-color" content="#d9762b" />
+
+    {
+      LOCALES.map((loc) => (
+        <link
+          rel="alternate"
+          hreflang={LOCALE_META[loc].htmlLang}
+          href={`${siteOrigin}${LOCALE_META[loc].path}`}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PotatoRadar" />
+    <meta property="og:title" content={content.meta.title} />
+    <meta property="og:description" content={content.meta.description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={currentMeta.ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={content.meta.title} />
+    <meta name="twitter:description" content={content.meta.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (function () {
+        // 1. Apply theme immediately before first paint to avoid flash.
+        try {
+          var savedTheme = localStorage.getItem('pr-theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = savedTheme === 'dark' || (savedTheme !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (_err) {
+          /* ignore storage errors */
+        }
+
+        // 2. First-visit locale routing on `/` only (respect explicit switcher choice).
+        try {
+          if (location.pathname === '/' && !localStorage.getItem('pr-lang')) {
+            var lang = (navigator.language || '').toLowerCase();
+            if (
+              lang === 'zh-tw' ||
+              lang === 'zh-hk' ||
+              lang === 'zh-mo' ||
+              lang.indexOf('zh-hant') === 0
+            ) {
+              location.replace('/zh-tw/' + location.hash);
+            } else if (lang.indexOf('ja') === 0) {
+              location.replace('/ja/' + location.hash);
+            } else if (lang && lang.indexOf('zh') !== 0) {
+              location.replace('/en/' + location.hash);
+            }
+          }
+        } catch (_err) {
+          /* ignore storage/navigation errors */
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <slot />
+  </body>
+</html>

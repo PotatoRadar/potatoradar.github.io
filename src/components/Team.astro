@@ -1,0 +1,79 @@
+---
+import type { Locale, LocaleContent } from '../i18n';
+import { TEAM_MEMBERS } from '../data/team';
+import { ORG_URL } from '../data/release';
+
+interface Props {
+  locale: Locale;
+  content: LocaleContent;
+}
+
+const { locale, content } = Astro.props;
+---
+
+<section id="team" class="border-b border-[var(--border)] bg-[var(--surface-subtle)]/55 py-20 sm:py-24">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold tracking-widest text-[var(--accent)] uppercase">
+        {content.team.sectionEyebrow}
+      </p>
+      <h2 class="mt-2.5 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
+        {content.team.sectionTitle}
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
+        {content.team.sectionSubtitle}
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      {
+        TEAM_MEMBERS.map((member) => (
+          <article class="flex h-full flex-col rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--border-strong)]">
+            <div class="flex items-center gap-3.5">
+              <img
+                src={member.avatarUrl}
+                alt={member.name}
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-12 w-12 shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] object-cover"
+              />
+              <div class="min-w-0">
+                <h3 class="truncate text-sm font-semibold text-[var(--text)]">{member.name}</h3>
+                <a
+                  href={member.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block truncate text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+                >
+                  @{member.handle}
+                </a>
+                <p class="mt-0.5 truncate text-[11px] font-medium text-[var(--accent)]">
+                  {member.role[locale]}
+                </p>
+              </div>
+            </div>
+
+            <blockquote class="mt-5 flex-1 border-l-2 border-[var(--accent)]/60 pl-3.5 text-sm leading-relaxed text-[var(--text-muted)]">
+              {member.note[locale]}
+            </blockquote>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-sm text-[var(--text-muted)]">
+      {content.team.joinPrompt}
+      {' '}
+      <a
+        href={ORG_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-[var(--text)] underline decoration-[var(--accent)]/60 underline-offset-4 transition-colors hover:text-[var(--accent)]"
+      >
+        {content.team.joinLink}
+      </a>
+    </p>
+  </div>
+</section>

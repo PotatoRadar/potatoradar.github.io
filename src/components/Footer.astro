@@ -1,0 +1,121 @@
+---
+import type { LocaleContent } from '../i18n';
+import {
+  AFDIAN_URL,
+  BMAC_URL,
+  FALLBACK_RELEASE,
+  LICENSE_EXCEPTION_URL,
+  LICENSE_URL,
+  ORG_URL,
+  QQ_GROUP,
+  REPO_URL,
+} from '../data/release';
+
+interface Props {
+  content: LocaleContent;
+}
+
+const { content } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="py-16">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <!-- Closing compact CTA row -->
+    <div class="flex flex-col justify-between gap-6 pb-12 sm:flex-row sm:items-center">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+          {content.footer.ctaTitle}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          {content.footer.ctaDesc}
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          data-download-exe
+          href={FALLBACK_RELEASE.exeUrl}
+          class="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+        >
+          <span>{content.hero.primaryCta}</span>
+          <span data-release-version class="tabular-nums text-xs opacity-90">
+            {FALLBACK_RELEASE.version}
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Links & Community -->
+    <div
+      class="flex flex-col gap-4 border-t border-[var(--border)] pt-8 text-xs text-[var(--text-muted)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+    >
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a
+          href={ORG_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+        >
+          {content.footer.orgLink}
+        </a>
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-[var(--text)]"
+        >
+          {content.footer.repoLink}
+        </a>
+        <span>
+          {content.footer.qqLabel}: <span class="tabular-nums font-medium text-[var(--text)]">{QQ_GROUP}</span>
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span>{content.footer.supportLabel}:</span>
+        <a
+          href={AFDIAN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        >
+          {content.footer.afdian}
+        </a>
+        <a
+          href={BMAC_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+        >
+          {content.footer.bmac}
+        </a>
+      </div>
+    </div>
+
+    <!-- Legal & Disclaimer -->
+    <div class="mt-6 space-y-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]/85">
+      <p>
+        © {year} PotatoRadar · {content.footer.licenseNote}{' '}
+        <a
+          href={LICENSE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-[var(--border)] underline-offset-2 hover:text-[var(--text)]"
+        >
+          LICENSE
+        </a>
+        {' / '}
+        <a
+          href={LICENSE_EXCEPTION_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-[var(--border)] underline-offset-2 hover:text-[var(--text)]"
+        >
+          {content.footer.licenseExceptionLabel}
+        </a>
+      </p>
+      <p>{content.footer.disclaimer}</p>
+    </div>
+  </div>
+</footer>

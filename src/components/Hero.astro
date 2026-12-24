@@ -1,0 +1,153 @@
+---
+import type { LocaleContent } from '../i18n';
+import { FALLBACK_RELEASE, RELEASES_PAGE } from '../data/release';
+
+interface Props {
+  content: LocaleContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-[var(--border)] pt-14 pb-20 sm:pt-20 sm:pb-24">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <!-- Restrained top metadata row -->
+    <div
+      class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium text-[var(--text-muted)]"
+    >
+      <span class="inline-flex items-center gap-2 text-[var(--text)]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        <span>{content.hero.platform}</span>
+      </span>
+      <span class="text-[var(--border-strong)]" aria-hidden="true">/</span>
+      <span
+        data-release-version
+        class="tabular-nums rounded bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]"
+      >
+        {FALLBACK_RELEASE.version}
+      </span>
+      <span class="text-[var(--border-strong)]" aria-hidden="true">/</span>
+      <span>{content.hero.license}</span>
+    </div>
+
+    <!-- Headline & Lead -->
+    <h1
+      class="max-w-3xl text-3xl font-bold tracking-tight text-[var(--text)] leading-[1.18] sm:text-5xl sm:leading-[1.14]"
+    >
+      {content.hero.title}
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-[17px]">
+      {content.hero.subtitle}
+    </p>
+
+    <!-- Download Actions -->
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        data-download-exe
+        href={FALLBACK_RELEASE.exeUrl}
+        class="inline-flex items-center gap-2.5 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] shadow-sm transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+      >
+        <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+          <path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z" />
+        </svg>
+        <span>{content.hero.primaryCta}</span>
+        <span
+          data-exe-size
+          class="tabular-nums rounded bg-black/15 px-1.5 py-0.5 text-[11px] font-medium dark:bg-black/20"
+        >
+          {FALLBACK_RELEASE.exeSize}
+        </span>
+      </a>
+
+      <a
+        data-download-zip
+        href={FALLBACK_RELEASE.zipUrl}
+        class="inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:bg-[var(--surface-subtle)]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="h-4 w-4 shrink-0 text-[var(--text-muted)]"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12" />
+          <path d="m7 10 5 5 5-5" />
+          <path d="M5 20h14" />
+        </svg>
+        <span>{content.hero.secondaryCta}</span>
+        <span data-zip-size class="tabular-nums text-xs text-[var(--text-muted)]">
+          {FALLBACK_RELEASE.zipSize}
+        </span>
+      </a>
+
+      <a
+        href={RELEASES_PAGE}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1 px-2 py-2 text-sm font-medium text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:decoration-[var(--accent)]"
+      >
+        <span>{content.hero.sourceLink}</span>
+        <svg
+          viewBox="0 0 24 24"
+          class="h-3.5 w-3.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7" />
+          <path d="M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Subtle note & server strip -->
+    <div
+      class="mt-5 flex flex-col gap-1.5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:gap-3"
+    >
+      <span>{content.hero.note}</span>
+      <span class="hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">·</span>
+      <span>
+        <span class="font-medium text-[var(--text)]">{content.hero.serversLabel}:</span>
+        {' '}{content.hero.servers}
+      </span>
+    </div>
+
+    <!-- Framed App Screenshot -->
+    <figure class="mt-12 sm:mt-14">
+      <div
+        class="frame-shadow overflow-hidden rounded-xl border border-[var(--border)] bg-[#0f1620]"
+      >
+        <div
+          class="flex items-center justify-between border-b border-white/10 bg-[#151e2a] px-4 py-2.5 text-[11px] text-slate-400"
+        >
+          <div class="flex items-center gap-1.5" aria-hidden="true">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
+          </div>
+          <span class="truncate px-3 font-medium tracking-wide">{content.hero.frameTitle}</span>
+          <span class="tabular-nums text-slate-500" data-release-version>
+            {FALLBACK_RELEASE.version}
+          </span>
+        </div>
+        <img
+          src={content.hero.screenshot}
+          alt={content.hero.screenshotAlt}
+          loading="eager"
+          decoding="async"
+          class="block h-auto w-full"
+        />
+      </div>
+      <figcaption class="mt-3 text-center text-xs text-[var(--text-muted)]">
+        {content.hero.screenshotCaption}
+      </figcaption>
+    </figure>
+  </div>
+</section>

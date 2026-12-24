@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Features from './Features.astro';
+import Team from './Team.astro';
+import Footer from './Footer.astro';
+import { getLocaleContent, type Locale } from '../i18n';
+import { RELEASES_API } from '../data/release';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getLocaleContent(locale);
+---
+
+<Layout locale={locale} content={content}>
+  <Header locale={locale} content={content} />
+  <main>
+    <Hero content={content} />
+    <Features content={content} />
+    <Team locale={locale} content={content} />
+  </main>
+  <Footer content={content} />
+
+  <script is:inline define:vars={{ apiUrl: RELEASES_API }}>
+    (function () {
+      var CACHE_KEY = 'pr-latest-release';
+      var TTL_MS = 10 * 60 * 1000;
+
+      function formatSize(bytes) {
+        if (!bytes || typeof bytes !== 'number') return '';
+        var mb = bytes / (1024 * 1024);
+        return Math.round(mb) + ' MB';
+      }
+
+      function applyRelease(info) {
+        if (!info || !info.version) return;
+        document.querySelectorAll('[data-release-version]').forEach(function (el) {
+          el.textContent = info.version;
+        });
+        if (info.exeUrl) {
+          document.querySelectorAll('[data-download-exe]').forEach(function (el) {
+            el.setAttribute('href', info.exeUrl);
+          });
+        }
+        if (info.exeSize) {
+          document.querySelectorAll('[data-exe-size]').forEach(function (el) {
+            el.textContent = info.exeSize;
+          });
+        }
+        if (info.zipUrl) {
+          document.querySelectorAll('[data-download-zip]').forEach(function (el) {
+            el.setAttribute('href', info.zipUrl);
+          });
+        }
+        if (info.zipSize) {
+          document.querySelectorAll('[data-zip-size]').forEach(function (el) {
+            el.textContent = info.zipSize;
+          });
+        }
+      }
+
+      try {
+        var cachedRaw = sessionStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && cached.ts && Date.now() - cached.ts < TTL_MS && cached.data) {
+            applyRelease(cached.data);
+            return;
+          }
+        }
+      } catch (_err) {
+        /* ignore cache errors */
+      }
+
+      fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then(function (release) {
+          if (!release || !release.tag_name) return;
+          var assets = Array.isArray(release.assets) ? release.assets : [];
+          var exeAsset = assets.find(function (a) {
+            return typeof a.name === 'string' && /\.exe$/i.test(a.name);
+          });
+          var zipAsset = assets.find(function (a) {
+            return (
+              typeof a.name === 'string' &&
+              /windows.*\.zip$/i.test(a.name) &&
+              !/news/i.test(a.name)
+            );
+          });
+
+          var info = {
+            version: release.tag_name,
+            exeUrl: exeAsset ? exeAsset.browser_download_url : '',
+            exeSize: exeAsset ? formatSize(exeAsset.size) : '',
+            zipUrl: zipAsset ? zipAsset.browser_download_url : '',
+            zipSize: zipAsset ? formatSize(zipAsset.size) : '',
+          };
+
+          applyRelease(info);
+
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: info }));
+          } catch (_err) {
+            /* ignore cache write errors */
+          }
+        })
+        .catch(function () {
+          /* keep build-time fallback links */
+        });
+    })();
+  </script>
+</Layout>
