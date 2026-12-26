@@ -1,6 +1,6 @@
 # PotatoRadar Site · 海猴通鉴官网
 
-海猴通鉴（PotatoRadar）临时宣传站点，基于 **Astro 5 + Tailwind CSS v4** 构建，面向 GitHub Pages（`https://potatoradar.github.io`）部署。
+海猴通鉴（PotatoRadar）临时宣传站点，基于 **Astro 5 + Tailwind CSS v4** 构建，同步发布到 [GitHub Pages](https://potatoradar.github.io/) 和 [Cloudflare Pages](https://potatoradar.pages.dev/)。
 
 ## 特性
 
@@ -37,11 +37,13 @@ npm run build    # 构建静态站点至 dist/
 ### 3. 版本发现与下载线路
 首屏静态链接直接使用无版本号的永久入口（`/releases/latest/download/radar-app.exe`），不需要每次发版手动改版本号。运行时会与 `radar-app` 客户端一样并发请求 GitHub API 与支持 CORS 的镜像 `latest.json`（1.5s 择优窗口取最高版本，并使用 Ed25519 公钥验签）。如需调整镜像列表或公钥，请编辑 [`src/data/release.ts`](src/data/release.ts)。
 
-## 部署到 GitHub Pages
+## 双站发布
 
-1. 将本仓库推送至 `PotatoRadar/potatoradar.github.io` 的 `main` 分支。
-2. 在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
-3. 推送到 `main` 后，[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 会自动构建并部署到 `https://potatoradar.github.io`。
+推送到 `main` 会触发 [GitHub Actions](.github/workflows/deploy.yml)。工作流在 Node.js 22 下检查并构建一次，将同一份静态文件并行发布到两个站点。PR 只做检查和构建。手动发布时，在 Actions 中选择 **Build and deploy Pages**，选择 `main` 运行。
+
+- **GitHub Pages** 在仓库 Settings → Pages 中选择 GitHub Actions 作为来源。
+- **Cloudflare Pages** 使用 Direct Upload 项目 `potatoradar`。在仓库 Settings → Environments 中将 `cloudflare-pages` 限制为仅允许 `main` 分支部署。将账户 ID 和仅有 Pages Write 权限的令牌分别存入该环境的 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN` 密钥。只有发布到 Cloudflare 的步骤会使用这两个值。
+- **重试** 若一个站点发布失败，另一个会继续发布。构建产物未过期时可在 Actions 中重跑本次失败的任务。产物过期后从最新的 `main` 手动运行整个工作流。
 
 ## 协议与说明
 
