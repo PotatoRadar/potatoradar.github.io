@@ -43,6 +43,9 @@ export interface LocaleContent {
     platform: string;
     license: string;
     latestBadge: string;
+    checkVersion: string;
+    checkingVersion: string;
+    retryVersion: string;
     title: string;
     subtitle: string;
     primaryCta: string;
