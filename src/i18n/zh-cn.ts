@@ -23,6 +23,9 @@ export const zhCn: LocaleContent = {
     platform: 'Windows 10/11 64 位',
     license: '免费 · 免安装',
     latestBadge: '最新版',
+    checkVersion: '查看版本',
+    checkingVersion: '查询中…',
+    retryVersion: '重试查询',
     title: '进图三秒看穿全场，胜率与复盘都在本机算。',
     subtitle:
       '海猴通鉴是面向《战舰世界》的轻量开局雷达与对局分析工具。单文件免安装，进随机战自动呈现双方水表与分房优劣，局中实时跟踪胜率走势与集火目标，打完自动读取录像给出复盘。',

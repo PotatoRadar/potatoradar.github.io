@@ -23,6 +23,9 @@ export const en: LocaleContent = {
     platform: 'Windows 10/11 64-bit',
     license: 'Free & Portable',
     latestBadge: 'Latest',
+    checkVersion: 'Check version',
+    checkingVersion: 'Checking…',
+    retryVersion: 'Try again',
     title: 'Read the lobby in seconds. Compute everything locally.',
     subtitle:
       'PotatoRadar is a lightweight live stats radar and replay analyzer for World of Warships. No installer required—see both teams and matchmaking luck on load, track live win odds and focus targets in battle, and review replays automatically after every game.',

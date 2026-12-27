@@ -5,7 +5,7 @@ export interface TeamMember {
   name: string;
   handle: string;
   githubUrl: string;
-  avatarUrl: string;
+  avatarUrl: `/images/team/${string}`;
   role: Record<Locale, string>;
   note: Record<Locale, string>;
 }
@@ -17,7 +17,7 @@ export interface TeamMember {
  * - `name`: 页面显示的昵称
  * - `handle`: GitHub 用户名（不带 @）
  * - `githubUrl`: GitHub 个人主页链接
- * - `avatarUrl`: 头像地址（可直接使用 `https://github.com/<handle>.png?size=160`）
+ * - `avatarUrl`: 站内头像路径，文件放在 public/images/team/ 下
  * - `role`: 四个语种下的分工描述
  * - `note`: 四个语种下的个人寄语（以下当前内容为可替换的示例寄语）
  */
@@ -27,7 +27,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Simohara',
     handle: 'Simohara',
     githubUrl: 'https://github.com/Simohara',
-    avatarUrl: 'https://github.com/Simohara.png?size=160',
+    avatarUrl: '/images/team/simohara.jpg',
     role: {
       'zh-cn': '发起人 · 核心开发',
       'zh-tw': '發起人 · 核心開發',
@@ -47,7 +47,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'VulpesStella',
     handle: 'VulpesStella',
     githubUrl: 'https://github.com/VulpesStella',
-    avatarUrl: 'https://github.com/VulpesStella.png?size=160',
+    avatarUrl: '/images/team/vulpesstella.jpg',
     role: {
       'zh-cn': 'PotatoRadar 成员 · 贡献者',
       'zh-tw': 'PotatoRadar 成員 · 貢獻者',
@@ -67,7 +67,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Murasame1151',
     handle: 'Murasame1151',
     githubUrl: 'https://github.com/Murasame1151',
-    avatarUrl: 'https://github.com/Murasame1151.png?size=160',
+    avatarUrl: '/images/team/murasame1151.jpg',
     role: {
       'zh-cn': '项目贡献者',
       'zh-tw': '專案貢獻者',
@@ -87,7 +87,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Gennyu',
     handle: 'Tsurumi2778',
     githubUrl: 'https://github.com/Tsurumi2778',
-    avatarUrl: 'https://github.com/Tsurumi2778.png?size=160',
+    avatarUrl: '/images/team/gennyu.png',
     role: {
       'zh-cn': '开发者 · 战局分析与开发',
       'zh-tw': '開發者 · 戰局分析與開發',

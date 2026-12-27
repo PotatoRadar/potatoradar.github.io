@@ -27,10 +27,21 @@ const { content } = Astro.props;
       <span class="text-[var(--border-strong)]" aria-hidden="true">/</span>
       <span
         data-release-version
+        data-version-badge
         class="tabular-nums rounded bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]"
       >
         {content.hero.latestBadge}
       </span>
+      <button
+        type="button"
+        hidden
+        data-check-release
+        data-checking={content.hero.checkingVersion}
+        data-retry={content.hero.retryVersion}
+        class="cursor-pointer rounded bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)] hover:underline disabled:cursor-wait"
+      >
+        {content.hero.checkVersion}
+      </button>
       <span class="text-[var(--border-strong)]" aria-hidden="true">/</span>
       <span>{content.hero.license}</span>
     </div>
@@ -171,6 +182,9 @@ const { content } = Astro.props;
         <img
           src={content.hero.screenshot}
           alt={content.hero.screenshotAlt}
+          width="1590"
+          height="1080"
+          fetchpriority="high"
           loading="eager"
           decoding="async"
           class="block h-auto w-full"
