@@ -112,6 +112,7 @@ export const ja: LocaleContent = {
     ctaDesc: '単一ファイルでそのまま起動できます。初回の SmartScreen 警告は許可し、『World of Warships』のリプレイ保存機能（既定でオン）がオフになっていないことをご確認ください。本アプリはそれに依存して動作します。',
     orgLink: 'PotatoRadar チーム',
     repoLink: 'ソースコード',
+    privacyLink: 'プライバシーポリシー',
     supportLabel: '開発を支援する',
     afdian: 'Afdian',
     bmac: 'Buy Me a Coffee',

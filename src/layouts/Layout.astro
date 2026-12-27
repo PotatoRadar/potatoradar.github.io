@@ -5,12 +5,17 @@ import { LOCALES, LOCALE_META, type Locale, type LocaleContent } from '../i18n';
 interface Props {
   locale: Locale;
   content: LocaleContent;
+  pathSuffix?: string;
+  title?: string;
+  description?: string;
 }
 
-const { locale, content } = Astro.props;
+const { locale, content, pathSuffix = '', title, description } = Astro.props;
 const currentMeta = LOCALE_META[locale];
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://potatoradar.github.io';
-const canonicalUrl = `${siteOrigin}${currentMeta.path}`;
+const canonicalUrl = `${siteOrigin}${currentMeta.path}${pathSuffix}`;
+const pageTitle = title ?? content.meta.title;
+const pageDescription = description ?? content.meta.description;
 const ogImageUrl = `${siteOrigin}${content.hero.screenshot}`;
 ---
 
@@ -19,8 +24,8 @@ const ogImageUrl = `${siteOrigin}${content.hero.screenshot}`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{content.meta.title}</title>
-    <meta name="description" content={content.meta.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/icon.svg" />
     <link rel="canonical" href={canonicalUrl} />
@@ -31,22 +36,22 @@ const ogImageUrl = `${siteOrigin}${content.hero.screenshot}`;
         <link
           rel="alternate"
           hreflang={LOCALE_META[loc].htmlLang}
-          href={`${siteOrigin}${LOCALE_META[loc].path}`}
+          href={`${siteOrigin}${LOCALE_META[loc].path}${pathSuffix}`}
         />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/${pathSuffix}`} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PotatoRadar" />
-    <meta property="og:title" content={content.meta.title} />
-    <meta property="og:description" content={content.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={currentMeta.ogLocale} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={content.meta.title} />
-    <meta name="twitter:description" content={content.meta.description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
 
     <script is:inline>

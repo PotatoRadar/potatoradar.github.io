@@ -112,6 +112,7 @@ export const zhTw: LocaleContent = {
     ctaDesc: '單檔綠色執行，首次如遇 SmartScreen 提示放行即可；請確保未關閉《戰艦世界》重播錄製功能（預設開啟），本應用需要依賴它運作。',
     orgLink: 'PotatoRadar 團隊',
     repoLink: '專案原始碼倉庫',
+    privacyLink: '隱私政策',
     supportLabel: '贊助本應用的開發',
     afdian: '愛發電',
     bmac: 'Buy Me a Coffee',

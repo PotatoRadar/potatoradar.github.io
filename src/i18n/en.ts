@@ -112,6 +112,7 @@ export const en: LocaleContent = {
     ctaDesc: 'Portable single executable. Allow once if Windows SmartScreen prompts, and make sure World of Warships replay recording (enabled by default) is not turned off, as this app relies on it to work.',
     orgLink: 'PotatoRadar Org',
     repoLink: 'Source Repository',
+    privacyLink: 'Privacy Policy',
     supportLabel: 'Sponsor Development',
     afdian: 'Afdian',
     bmac: 'Buy Me a Coffee',

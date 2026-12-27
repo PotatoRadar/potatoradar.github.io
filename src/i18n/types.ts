@@ -77,6 +77,7 @@ export interface LocaleContent {
     ctaDesc: string;
     orgLink: string;
     repoLink: string;
+    privacyLink: string;
     supportLabel: string;
     afdian: string;
     bmac: string;

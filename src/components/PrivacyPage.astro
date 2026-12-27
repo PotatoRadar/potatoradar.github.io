@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getLocaleContent, LOCALE_META, type Locale } from '../i18n';
+import { getPrivacyDoc } from '../data/privacy';
+import { PRIVACY_ISSUES_URL } from '../data/release';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getLocaleContent(locale);
+const doc = getPrivacyDoc(locale);
+const homeHref = LOCALE_META[locale].path;
+---
+
+<Layout
+  locale={locale}
+  content={content}
+  pathSuffix="privacy"
+  title={doc.metaTitle}
+  description={doc.metaDescription}
+>
+  <Header locale={locale} content={content} pathSuffix="privacy" />
+
+  <main class="py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href={homeHref}
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{doc.backHome}</span>
+        </a>
+        <span class="text-xs text-[var(--text-muted)] tabular-nums">
+          {doc.updatedLabel}: {doc.updatedDate}
+        </span>
+      </div>
+
+      <header class="border-b border-[var(--border)] pb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+          {doc.eyebrow}
+        </p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
+          {doc.title}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
+          {doc.summary}
+        </p>
+      </header>
+
+      <div class="mt-10 space-y-10">
+        {
+          doc.sections.map((section) => (
+            <section class="space-y-3">
+              <h2 class="text-lg font-semibold tracking-tight text-[var(--text)] sm:text-xl">
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((p) => (
+                <p class="text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">{p}</p>
+              ))}
+              {section.bullets && (
+                <ul class="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5">
+                  {section.bullets.map((b) => (
+                    <li class="flex gap-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                      <span
+                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                        aria-hidden="true"
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5 sm:p-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-xs font-medium text-[var(--text-muted)]">{doc.contactLabel}</p>
+            <p class="mt-1 font-mono text-xs text-[var(--text)]">{PRIVACY_ISSUES_URL}</p>
+          </div>
+          <a
+            href={PRIVACY_ISSUES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            {doc.contactAction}
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer locale={locale} content={content} />
+</Layout>

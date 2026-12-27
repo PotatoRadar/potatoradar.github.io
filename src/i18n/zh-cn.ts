@@ -114,6 +114,7 @@ export const zhCn: LocaleContent = {
     ctaDesc: '单文件绿色运行，首次如遇 SmartScreen 提示放行即可；请确保未关闭《战舰世界》回放录制功能（默认开启），本应用需要依赖它运作。',
     orgLink: 'PotatoRadar 团队',
     repoLink: '项目源码仓库',
+    privacyLink: '隐私政策',
     supportLabel: '赞助本应用的开发',
     afdian: '爱发电',
     bmac: 'Buy Me a Coffee',

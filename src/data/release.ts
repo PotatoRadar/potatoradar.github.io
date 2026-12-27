@@ -29,3 +29,4 @@ export const BMAC_URL = 'https://buymeacoffee.com/Simohara';
 export const LICENSE_URL = 'https://github.com/Simohara/potato-radar/blob/main/LICENSE';
 export const LICENSE_EXCEPTION_URL =
   'https://github.com/Simohara/potato-radar/blob/main/LICENSE-EXCEPTION';
+export const PRIVACY_ISSUES_URL = 'https://github.com/Simohara/potato-radar/issues';

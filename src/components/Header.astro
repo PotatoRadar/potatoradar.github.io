@@ -5,9 +5,10 @@ import { REPO_URL } from '../data/release';
 interface Props {
   locale: Locale;
   content: LocaleContent;
+  pathSuffix?: string;
 }
 
-const { locale, content } = Astro.props;
+const { locale, content, pathSuffix = '' } = Astro.props;
 const currentMeta = LOCALE_META[locale];
 ---
 
@@ -36,13 +37,13 @@ const currentMeta = LOCALE_META[locale];
 
     <nav class="flex items-center gap-1 sm:gap-2" aria-label="Primary">
       <a
-        href="#features"
+        href={`${currentMeta.path}#features`}
         class="hidden rounded-md px-2.5 py-1.5 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)] md:inline-block"
       >
         {content.nav.features}
       </a>
       <a
-        href="#team"
+        href={`${currentMeta.path}#team`}
         class="hidden rounded-md px-2.5 py-1.5 text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text)] md:inline-block"
       >
         {content.nav.team}
@@ -119,7 +120,7 @@ const currentMeta = LOCALE_META[locale];
               const isActive = loc === locale;
               return (
                 <a
-                  href={meta.path}
+                  href={`${meta.path}${pathSuffix}`}
                   role="menuitem"
                   data-lang-choice={loc}
                   aria-current={isActive ? 'page' : undefined}
